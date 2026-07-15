@@ -120,7 +120,7 @@ const client = new OpenAI({
     apiKey: API_KEY
 })
 
-const MODEL = 'openrouter/owl-alpha'
+const MODEL = 'tencent/hy3:free'
 
 const SYSTEM_PROMPT = `
 You are an AI assistant acting as a helpful doctor consultant.
