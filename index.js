@@ -120,7 +120,7 @@ const client = new OpenAI({
     apiKey: API_KEY
 })
 
-const MODEL = 'tencent/hy3:free'
+const MODEL = 'nvidia/nemotron-nano-9b-v2:free'
 
 const SYSTEM_PROMPT = `
 You are an AI assistant acting as a helpful doctor consultant.
