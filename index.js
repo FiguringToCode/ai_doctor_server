@@ -116,7 +116,7 @@ if (!API_KEY) {
 
 // OpenRouter via Open Ai SDK
 const client = new OpenAI({
-    baseURL: 'https://openrouter.ai/api/v1',
+    baseURL: 'perplexity/pplx-decider-v1.3:free',
     apiKey: API_KEY
 })
 
