@@ -116,11 +116,11 @@ if (!API_KEY) {
 
 // OpenRouter via Open Ai SDK
 const client = new OpenAI({
-    baseURL: 'perplexity/pplx-decider-v1.3:free',
+    baseURL: 'https://openrouter.ai/api/v1',
     apiKey: API_KEY
 })
 
-const MODEL = 'nvidia/nemotron-nano-9b-v2:free'
+const MODEL = 'perplexity/pplx-decider-v1.3:free'
 
 const SYSTEM_PROMPT = `
 You are an AI assistant acting as a helpful doctor consultant.
