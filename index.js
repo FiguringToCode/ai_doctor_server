@@ -120,7 +120,11 @@ const client = new OpenAI({
     apiKey: API_KEY
 })
 
+<<<<<<< HEAD
 const MODEL = 'nvidia/nemotron-3.5-super-vl:free'
+=======
+const MODEL = 'perplexity/pplx-decider-v1.3:free'
+>>>>>>> 862501c4160d27e3bbb605c7c6abb11d2bb0d33c
 
 const SYSTEM_PROMPT = `
 You are an AI assistant acting as a helpful doctor consultant.
