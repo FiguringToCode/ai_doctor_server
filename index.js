@@ -120,7 +120,7 @@ const client = new OpenAI({
     apiKey: API_KEY
 })
 
-const MODEL = 'tencent/hy3:free'
+const MODEL = 'nvidia/nemotron-3.5-super-vl:free'
 
 const SYSTEM_PROMPT = `
 You are an AI assistant acting as a helpful doctor consultant.
@@ -200,7 +200,10 @@ app.get('/api/doctor-consult', verifyJWT, async (req, res) => {
 
         console.log('Raw model response: ', JSON.stringify(response, null, 2))
 
-        const content = response.choices?.[0]?.message?.content || ''
+        const content = (response.choices?.[0]?.message?.content || '')
+        .replace(/^```(?:json)?\s*/i, '')
+        .replace(/\s*```$/, '')
+        .trim()
 
         try {
             const parsed = JSON.parse(content)
@@ -211,7 +214,7 @@ app.get('/api/doctor-consult', verifyJWT, async (req, res) => {
 
     } catch (error) {
         const message = error?.response?.data || error?.message || 'Unknown error'
-        return res.status(500).json({ error: 'Upstream error', detail: message })
+        return res.status(500).json({ error: message, detail: message })
     }
 })
 
